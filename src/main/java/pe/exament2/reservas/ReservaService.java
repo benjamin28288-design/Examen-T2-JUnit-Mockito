@@ -12,7 +12,11 @@ public class ReservaService {
     public String registrar(String habitacion, String cliente, LocalDate fecha) {
         validarDatosRequeridos(habitacion, cliente, fecha);
 
-
+        if (!habitacion.matches("[1-3][0-9]{2}")) {
+            throw new IllegalArgumentException(
+                    "Ingrese una habitación valida"
+            );
+        }
 
 
         String nombreLimpio = cliente.trim();
