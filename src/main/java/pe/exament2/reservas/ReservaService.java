@@ -10,6 +10,11 @@ public class ReservaService {
     }
 
     public String registrar(String habitacion, String cliente, LocalDate fecha) {
+        if (esVacio(habitacion) || esVacio(cliente) || fecha == null) {
+            throw new IllegalArgumentException(
+                    "Debe ingresar los datos requeridos"
+            );
+        }
 
 
         if (!habitacion.matches("[1-3][0-9]{2}")) {
