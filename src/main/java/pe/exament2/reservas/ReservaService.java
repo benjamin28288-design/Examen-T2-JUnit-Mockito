@@ -10,11 +10,7 @@ public class ReservaService {
     }
 
     public String registrar(String habitacion, String cliente, LocalDate fecha) {
-        if (esVacio(habitacion) || esVacio(cliente) || fecha == null) {
-            throw new IllegalArgumentException(
-                    "Debe ingresar los datos requeridos"
-            );
-        }
+        validarDatosRequeridos(habitacion, cliente, fecha);
 
 
         if (!habitacion.matches("[1-3][0-9]{2}")) {
@@ -38,5 +34,16 @@ public class ReservaService {
 
     private boolean esVacio(String valor) {
         return valor == null || valor.isBlank();
+    }
+    private void validarDatosRequeridos(
+            String habitacion,
+            String cliente,
+            LocalDate fecha) {
+
+        if (esVacio(habitacion) || esVacio(cliente) || fecha == null) {
+            throw new IllegalArgumentException(
+                    "Debe ingresar los datos requeridos"
+            );
+        }
     }
 }
