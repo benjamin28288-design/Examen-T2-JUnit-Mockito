@@ -13,9 +13,7 @@ public class ReservaService {
         validarDatosRequeridos(habitacion, cliente, fecha);
 
 
-        if (!habitacion.matches("[1-3][0-9]{2}")) {
-            throw new IllegalArgumentException("Ingrese una habitación valida");
-        }
+
 
         String nombreLimpio = cliente.trim();
         boolean soloLetrasYEspacios = nombreLimpio.matches("(?U)[\\p{L} ]+");

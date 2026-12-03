@@ -35,5 +35,23 @@ class ReservaServiceTest {
         verifyNoInteractions(repository);
     }
 
+    @Test
+    void caso2_habitacionConFormatoInvalido_muestraMensajeDeHabitacion() {
 
+        IllegalArgumentException error = assertThrows(
+                IllegalArgumentException.class,
+                () -> service.registrar(
+                        "450",
+                        "Carlos",
+                        LocalDate.now().plusDays(1)
+                )
+        );
+
+        assertEquals(
+                "Ingrese una habitación valida",
+                error.getMessage()
+        );
+
+        verifyNoInteractions(repository);
+    }
 }
