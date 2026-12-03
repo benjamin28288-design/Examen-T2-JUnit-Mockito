@@ -54,4 +54,23 @@ class ReservaServiceTest {
 
         verifyNoInteractions(repository);
     }
+    @Test
+    void caso3_nombreConMenosDeCuatroLetras_muestraMensajeDeNombre() {
+
+        IllegalArgumentException error = assertThrows(
+                IllegalArgumentException.class,
+                () -> service.registrar(
+                        "205",
+                        "Ana",
+                        LocalDate.now().plusDays(1)
+                )
+        );
+
+        assertEquals(
+                "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres",
+                error.getMessage()
+        );
+
+        verifyNoInteractions(repository);
+    }
 }
