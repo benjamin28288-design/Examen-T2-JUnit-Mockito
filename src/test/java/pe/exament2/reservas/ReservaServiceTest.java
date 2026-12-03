@@ -92,4 +92,24 @@ class ReservaServiceTest {
 
         verifyNoInteractions(repository);
     }
+    @Test
+    void caso5_datosValidos_registraCorrectamente() {
+
+        LocalDate fechaFutura = LocalDate.now().plusDays(3);
+
+        String resultado = service.registrar(
+                "205",
+                "Ana Maria",
+                fechaFutura
+        );
+
+        assertEquals(
+                "El registro ha sido exitoso",
+                resultado
+        );
+
+        verify(repository).guardar(
+                new Reserva("205", "Ana Maria", fechaFutura)
+        );
+    }
 }
