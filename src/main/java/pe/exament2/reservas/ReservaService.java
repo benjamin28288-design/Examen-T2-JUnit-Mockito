@@ -23,7 +23,7 @@ public class ReservaService {
 
 
 
-
+        repository.guardar(new Reserva(habitacion.trim(), cliente.trim(), fecha));
         return "El registro ha sido exitoso";
     }
 
