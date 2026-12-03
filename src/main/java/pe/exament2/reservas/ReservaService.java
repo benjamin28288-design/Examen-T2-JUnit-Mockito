@@ -14,6 +14,11 @@ public class ReservaService {
 
         validarHabitacion(habitacion);
         validarNombre(cliente);
+        if (!fecha.isAfter(LocalDate.now())) {
+            throw new IllegalArgumentException(
+                    "Debe ingresar una fecha valida"
+            );
+        }
 
 
 
