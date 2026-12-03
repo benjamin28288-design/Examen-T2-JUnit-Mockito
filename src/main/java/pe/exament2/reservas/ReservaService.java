@@ -14,11 +14,7 @@ public class ReservaService {
 
         validarHabitacion(habitacion);
         validarNombre(cliente);
-        if (!fecha.isAfter(LocalDate.now())) {
-            throw new IllegalArgumentException(
-                    "Debe ingresar una fecha valida"
-            );
-        }
+        validarFecha(fecha);
 
 
 
@@ -66,6 +62,13 @@ public class ReservaService {
         if (!soloLetrasYEspacios || cantidadLetras < 4) {
             throw new IllegalArgumentException(
                     "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres"
+            );
+        }
+    }
+    private void validarFecha(LocalDate fecha) {
+        if (!fecha.isAfter(LocalDate.now())) {
+            throw new IllegalArgumentException(
+                    "Debe ingresar una fecha valida"
             );
         }
     }
