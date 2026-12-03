@@ -13,20 +13,7 @@ public class ReservaService {
         validarDatosRequeridos(habitacion, cliente, fecha);
 
         validarHabitacion(habitacion);
-        String nombreLimpio = cliente.trim();
-
-        boolean soloLetrasYEspacios =
-                nombreLimpio.matches("(?U)[\\p{L} ]+");
-
-        long cantidadLetras = nombreLimpio.codePoints()
-                .filter(Character::isLetter)
-                .count();
-
-        if (!soloLetrasYEspacios || cantidadLetras < 4) {
-            throw new IllegalArgumentException(
-                    "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres"
-            );
-        }
+        validarNombre(cliente);
 
 
 
@@ -36,7 +23,7 @@ public class ReservaService {
             throw new IllegalArgumentException("Debe ingresar una fecha valida");
         }
 
-        repository.guardar(new Reserva(habitacion.trim(), nombreLimpio, fecha));
+        repository.guardar(new Reserva(habitacion.trim(), cliente.trim(), fecha));
         return "El registro ha sido exitoso";
     }
 
@@ -58,6 +45,23 @@ public class ReservaService {
         if (!habitacion.matches("[1-3][0-9]{2}")) {
             throw new IllegalArgumentException(
                     "Ingrese una habitación valida"
+            );
+        }
+    }
+    private void validarNombre(String cliente) {
+
+        String nombreLimpio = cliente.trim();
+
+        boolean soloLetrasYEspacios =
+                nombreLimpio.matches("(?U)[\\p{L} ]+");
+
+        long cantidadLetras = nombreLimpio.codePoints()
+                .filter(Character::isLetter)
+                .count();
+
+        if (!soloLetrasYEspacios || cantidadLetras < 4) {
+            throw new IllegalArgumentException(
+                    "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres"
             );
         }
     }
