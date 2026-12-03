@@ -1,0 +1,39 @@
+package pe.exament2.reservas;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import java.time.LocalDate;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
+
+@ExtendWith(MockitoExtension.class)
+class ReservaServiceTest {
+
+    @Mock
+    private ReservaRepository repository;
+
+    private ReservaService service;
+
+    @BeforeEach
+    void configurar() {
+        service = new ReservaService(repository);
+    }
+
+    @Test
+    void caso1_datosEnBlanco_muestraMensajeRequerido() {
+        IllegalArgumentException error = assertThrows(IllegalArgumentException.class,
+                () -> service.registrar(" ", "Carlos", LocalDate.now().plusDays(1)));
+
+        assertEquals("Debe ingresar los datos requeridos", error.getMessage());
+        verifyNoInteractions(repository);
+    }
+
+
+}
