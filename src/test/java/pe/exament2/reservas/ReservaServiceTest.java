@@ -73,4 +73,23 @@ class ReservaServiceTest {
 
         verifyNoInteractions(repository);
     }
+    @Test
+    void caso4_fechaActual_noPermiteRegistrar() {
+
+        IllegalArgumentException error = assertThrows(
+                IllegalArgumentException.class,
+                () -> service.registrar(
+                        "205",
+                        "Carlos",
+                        LocalDate.now()
+                )
+        );
+
+        assertEquals(
+                "Debe ingresar una fecha valida",
+                error.getMessage()
+        );
+
+        verifyNoInteractions(repository);
+    }
 }

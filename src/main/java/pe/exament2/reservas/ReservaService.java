@@ -19,9 +19,8 @@ public class ReservaService {
 
 
 
-        if (!fecha.isAfter(LocalDate.now())) {
-            throw new IllegalArgumentException("Debe ingresar una fecha valida");
-        }
+
+
 
         repository.guardar(new Reserva(habitacion.trim(), cliente.trim(), fecha));
         return "El registro ha sido exitoso";
