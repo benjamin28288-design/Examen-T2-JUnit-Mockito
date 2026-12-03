@@ -13,9 +13,23 @@ public class ReservaService {
         validarDatosRequeridos(habitacion, cliente, fecha);
 
         validarHabitacion(habitacion);
-
-
         String nombreLimpio = cliente.trim();
+
+        boolean soloLetrasYEspacios =
+                nombreLimpio.matches("(?U)[\\p{L} ]+");
+
+        long cantidadLetras = nombreLimpio.codePoints()
+                .filter(Character::isLetter)
+                .count();
+
+        if (!soloLetrasYEspacios || cantidadLetras < 4) {
+            throw new IllegalArgumentException(
+                    "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres"
+            );
+        }
+
+
+
 
 
         if (!fecha.isAfter(LocalDate.now())) {
